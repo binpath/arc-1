@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ARC-1 per-system deployment config",
+  "description": "Drives scripts/btp/render-mta.mjs — one ARC-1 CF app per SAP system. No secrets belong here.",
+  "type": "object",
+  "required": ["systems"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "namePrefix": {
+      "type": "string",
+      "description": "App/MTA-id/host prefix; final name is `<namePrefix>-<systemId>`.",
+      "default": "arc1"
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Module properties applied to every system, over the mta.yaml base.",
+      "additionalProperties": { "type": "string" }
+    },
+    "systems": {
+      "type": "object",
+      "description": "Keyed by short system id (lowercase letters, digits, hyphens), e.g. dev-hbt080.",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["destination", "org", "space"],
+        "properties": {
+          "org": { "type": "string", "description": "CF org this system must be deployed to; checked against `cf target`." },
+          "space": { "type": "string", "description": "CF space this system must be deployed to; checked against `cf target`." },
+          "destination": {
+            "type": "string",
+            "description": "BTP destination used at startup AND per-user, unless ppDestination is set."
+          },
+          "ppDestination": { "type": "string", "description": "Optional separate per-user destination; defaults to `destination`." },
+          "host": { "type": "string", "description": "Optional route host; defaults to `<namePrefix>-<systemId>`." },
+          "properties": {
+            "type": "object",
+            "description": "Module properties for this system, merged over `defaults`.",
+            "additionalProperties": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

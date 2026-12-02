@@ -107,6 +107,8 @@
     "btp:build-deploy": "npm run btp:build && npm run btp:deploy",
     "btp:build-deploy-ext": "npm run btp:build && npm run btp:deploy-ext",
     "btp:build-deploy-ui-ext": "npm run btp:build-ui-ext && npm run btp:deploy-ui-ext",
+    "btp:render": "node scripts/btp/render-mta.mjs",
+    "btp:deploy-system": "node scripts/btp/deploy-system.mjs",
     "audit:ci": "audit-ci --config audit-ci.json"
   },
   "dependencies": {

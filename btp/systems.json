@@ -1,0 +1,43 @@
+{
+  "$schema": "./systems.schema.json",
+  "namePrefix": "arc1-atalco",
+  "defaults": {
+    "SAP_SYSTEM_TYPE": "btp",
+    "SAP_PP_ENABLED": "true",
+    "SAP_PP_STRICT": "true",
+    "SAP_PP_ALLOW_SHARED_COOKIES": "false",
+    "ARC1_MULTI_TARGET_ENDPOINTS": "false",
+    "ARC1_TOOL_MODE": "standard",
+    "ARC1_UI": "off",
+    "SAP_ALLOW_WRITES": "false",
+    "SAP_ALLOW_DATA_PREVIEW": "false",
+    "SAP_ALLOW_FREE_SQL": "false",
+    "SAP_ALLOW_TRANSPORT_WRITES": "false",
+    "SAP_ALLOW_GIT_WRITES": "false",
+    "SAP_DENY_ACTIONS": "SAPDiagnose.atc,SAPDiagnose.unittest"
+  },
+  "systems": {
+    "dev-hbt080": {
+      "org": "atalco-dev",
+      "space": "dev",
+      "destination": "S4PC",
+      "properties": {
+        "ARC1_SERVER_NAME": "arc1-hbt-080",
+        "ARC1_SYSTEM_LABEL": "Atalco S/4HANA Cloud development HBT/080",
+        "SAP_ALLOW_WRITES": "true",
+        "SAP_ALLOW_DATA_PREVIEW": "true",
+        "SAP_ALLOW_TRANSPORT_WRITES": "false",
+        "SAP_ALLOWED_PACKAGES": "Z*,Y*,$TMP"
+      }
+    },
+    "cus-hbt100": {
+      "org": "atalco-dev",
+      "space": "dev",
+      "destination": "S4PC_CUST",
+      "properties": {
+        "ARC1_SERVER_NAME": "arc1-hbt-100",
+        "ARC1_SYSTEM_LABEL": "Atalco S/4HANA Cloud customizing HBT/100 (read-only)"
+      }
+    }
+  }
+}
