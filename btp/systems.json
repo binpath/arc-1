@@ -36,7 +36,18 @@
       "destination": "S4PC_CUST",
       "properties": {
         "ARC1_SERVER_NAME": "arc1-hbt-100",
-        "ARC1_SYSTEM_LABEL": "Atalco S/4HANA Cloud customizing HBT/100 (read-only)"
+        "ARC1_SYSTEM_LABEL": "Atalco S/4HANA Cloud customizing HBT/100 (read-only)",
+        "SAP_ALLOW_DATA_PREVIEW": "true"
+      }
+    },
+    "par-hbt120": {
+      "org": "atalco-dev",
+      "space": "dev",
+      "destination": "S4PC_PC",
+      "properties": {
+        "ARC1_SERVER_NAME": "arc1-hbt-120",
+        "ARC1_SYSTEM_LABEL": "Atalco S/4HANA Cloud parallel-line customizing HBT/120 (read-only)",
+        "SAP_ALLOW_DATA_PREVIEW": "true"
       }
     }
   }
