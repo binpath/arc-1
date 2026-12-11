@@ -26,7 +26,7 @@
         "ARC1_SYSTEM_LABEL": "Atalco S/4HANA Cloud development HBT/080",
         "SAP_ALLOW_WRITES": "true",
         "SAP_ALLOW_DATA_PREVIEW": "true",
-        "SAP_ALLOW_TRANSPORT_WRITES": "false",
+        "SAP_ALLOW_TRANSPORT_WRITES": "true",
         "SAP_ALLOWED_PACKAGES": "Z*,Y*,$TMP"
       }
     },
