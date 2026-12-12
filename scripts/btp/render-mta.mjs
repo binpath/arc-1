@@ -68,10 +68,11 @@ export function render(sys) {
   const server = doc.modules.find((m) => m.name === base);
   if (!server) fail('could not locate the ARC-1 server module after rename');
   server.parameters.host = sysCfg.host ?? base;
-  Object.assign(server.properties, defaults, sysCfg.properties ?? {}, {
-    SAP_BTP_DESTINATION: sysCfg.destination,
-    SAP_BTP_PP_DESTINATION: sysCfg.ppDestination ?? sysCfg.destination,
-  });
+  Object.assign(server.properties, defaults, sysCfg.properties ?? {}, { SAP_BTP_DESTINATION: sysCfg.destination });
+  // A shared-Basic system (SAP_PP_ENABLED=false) has no per-user destination.
+  if (server.properties.SAP_PP_ENABLED !== 'false' || sysCfg.ppDestination) {
+    server.properties.SAP_BTP_PP_DESTINATION = sysCfg.ppDestination ?? sysCfg.destination;
+  }
 
   // xsappname and role-collection names are unique per SUBACCOUNT. The base
   // derives them from `${space}`, which collides when two systems share a space.
